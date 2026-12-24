@@ -116,6 +116,9 @@ The main workflows were also run in Chrome: create a group, add and edit an expe
 | On a phone, Edit looked like it did nothing because the form was further down the page | The form takes focus when editing, which scrolls to it |
 | A broken link showed "Invalid _id" | It now says "This link is not valid" |
 | Error messages could appear off screen at the top of a long page | The message now sticks to the top of the window |
+| "Mark as paid" buttons became active again before the updated list arrived | They stay disabled until the new list is on screen or loading it fails |
+| There was no visible way back from a group to all groups | An "All groups" link now sits above the group name |
+| Adding an expense gave no confirmation | A short message such as "Added vegetables, ₹640.00" now appears below the form |
 
 ## Known limitations
 
@@ -129,6 +132,8 @@ The main workflows were also run in Chrome: create a group, add and edit an expe
 ## AI development experience
 
 The first version of this project was built with the help of Claude, an AI assistant. I then used [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code to understand, extend and review it.
+
+Claude Code was used for the khata design.
 
 <!-- TODO: do each task with Code0, then replace the table text with what really happened. Delete this comment. -->
 
