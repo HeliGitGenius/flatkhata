@@ -4,6 +4,8 @@ A shared expense ledger for flatmates. Add what each person paid, and FlatKhata 
 
 **The problem:** in a shared flat one person pays the rent, another pays for groceries, and not everyone is part of every expense. After a month nobody is sure who owes what. A notes app or a WhatsApp chat keeps the list but does not do the maths.
 
+![The khata book opening to show the groups page](docs/screenshots/opening.gif)
+
 ![Group page with balances, settlements and expenses](docs/screenshots/group.png)
 
 ## Features
