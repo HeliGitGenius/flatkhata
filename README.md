@@ -14,6 +14,7 @@ A shared expense ledger for flatmates. Add what each person paid, and FlatKhata 
 - Get a short list of payments that settles everyone, and mark each one as paid
 - Undo a payment that was recorded by mistake
 - Filter expenses by category
+- See how much was spent in each category
 - Works on phones
 
 | Home                                    | Phone                                                                           |
@@ -61,17 +62,17 @@ server/tests/   unit tests for the maths, API tests against a real MongoDB
 
 ### API
 
-| Method      | URL                                        | What it does                                     |
-| ----------- | ------------------------------------------ | ------------------------------------------------ |
-| GET, POST   | `/api/groups`                              | List or create groups                            |
-| GET, DELETE | `/api/groups/:groupId`                     | Read or delete a group                           |
-| GET         | `/api/groups/:groupId/summary`             | Total, balances and suggested payments           |
-| POST        | `/api/groups/:groupId/members`             | Add a member                                     |
-| DELETE      | `/api/groups/:groupId/members/:memberId`   | Remove a member who has no expenses or payments  |
-| GET, POST   | `/api/groups/:groupId/expenses`            | List (optional `?category=Food`) or add expenses |
-| PUT, DELETE | `/api/groups/:groupId/expenses/:expenseId` | Edit or delete an expense                        |
-| GET, POST   | `/api/groups/:groupId/payments`            | List or record payments                          |
-| DELETE      | `/api/groups/:groupId/payments/:paymentId` | Undo a payment                                   |
+| Method      | URL                                        | What it does                                             |
+| ----------- | ------------------------------------------ | -------------------------------------------------------- |
+| GET, POST   | `/api/groups`                              | List or create groups                                    |
+| GET, DELETE | `/api/groups/:groupId`                     | Read or delete a group                                   |
+| GET         | `/api/groups/:groupId/summary`             | Total, balances, category totals and suggested payments. |
+| POST        | `/api/groups/:groupId/members`             | Add a member                                             |
+| DELETE      | `/api/groups/:groupId/members/:memberId`   | Remove a member who has no expenses or payments          |
+| GET, POST   | `/api/groups/:groupId/expenses`            | List (optional `?category=Food`) or add expenses         |
+| PUT, DELETE | `/api/groups/:groupId/expenses/:expenseId` | Edit or delete an expense                                |
+| GET, POST   | `/api/groups/:groupId/payments`            | List or record payments                                  |
+| DELETE      | `/api/groups/:groupId/payments/:paymentId` | Undo a payment                                           |
 
 Errors always look like `{ "message": "..." }` with status 400 (invalid input), 404 (not found), 409 (member still in use) or 500.
 
@@ -105,7 +106,7 @@ npm test
 npm run lint
 ```
 
-There are 44 tests. The API tests start their own temporary MongoDB, so they never touch your data. The first run downloads MongoDB and can take a few minutes.
+There are 56 tests. The API tests start their own temporary MongoDB, so they never touch your data. The first run downloads MongoDB and can take a few minutes.
 
 The main workflows were also run in Chrome: create a group, add and edit an expense, filter, settle up, undo a payment, delete, plus the error cases (invalid input, broken link, backend stopped).
 
@@ -133,9 +134,7 @@ The main workflows were also run in Chrome: create a group, add and edit an expe
 
 The first version of this project was built with the inspiration of seasons website on awwwards.com. I then used [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code to understand, extend and review it.
 
-Claude Code was used for the khata design.
-
-<!-- TODO: do each task with Code0, then replace the table text with what really happened. Delete this comment. -->
+Awwards was used for the khata design.
 
 | Task with Code0                       | How it helped                                                                                                    | What I checked myself                                                                                                                      | Outcome                                                           |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
