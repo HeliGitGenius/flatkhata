@@ -1,0 +1,82 @@
+/*
+  The page that turns when you open a group or go back to all groups.
+  The paper (.blank-page) and its shadow (.shade) come from khata.css.
+*/
+
+.page-turn {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  /* Wider than the page, or its edge would swing past the viewer. */
+  perspective: 200vw;
+  pointer-events: none;
+}
+
+/* The bar on phones stays above the turning page. */
+.cover {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 801px) {
+  .page-turn {
+    left: 4.5rem;
+  }
+
+  .cover {
+    position: fixed;
+  }
+}
+
+.page-turn .blank-page {
+  position: absolute;
+  inset: 0;
+  animation: 0.5s both;
+}
+
+.turn-forward .blank-page {
+  transform-origin: left;
+  animation-name: turn-away-left;
+}
+
+.turn-back .blank-page {
+  transform-origin: right;
+  animation-name: turn-away-right;
+}
+
+.page-turn .shade {
+  animation: shade 0.5s both;
+}
+
+/*
+  The same lift, fast swing and soft landing as the pages of the book.
+  At 82 degrees the page has just left the screen.
+*/
+@keyframes turn-away-left {
+  0% {
+    transform: rotateY(0deg);
+    animation-timing-function: ease-out;
+  }
+  20% {
+    transform: rotateY(-10deg);
+    animation-timing-function: cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+  100% {
+    transform: rotateY(-82deg);
+  }
+}
+
+@keyframes turn-away-right {
+  0% {
+    transform: rotateY(0deg);
+    animation-timing-function: ease-out;
+  }
+  20% {
+    transform: rotateY(10deg);
+    animation-timing-function: cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+  100% {
+    transform: rotateY(82deg);
+  }
+}

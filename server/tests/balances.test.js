@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { calculateBalances, splitEqually, suggestSettlements } from '../src/utils/balances.js';
+import {
+  calculateBalances,
+  splitEqually,
+  suggestSettlements,
+  totalsByCategory,
+} from '../src/utils/balances.js';
 
 const members = [
   { _id: 'asha', name: 'Asha' },
@@ -54,6 +59,50 @@ describe('calculateBalances', () => {
       riya: 0,
       zoya: -3000,
     });
+  });
+});
+
+describe('totalsByCategory', () => {
+  const expense = (category, amountPaise) => ({ category, amountPaise });
+
+  test('adds up each category and puts the largest first', () => {
+    const expenses = [
+      expense('Food', 25000),
+      expense('Rent', 100000),
+      expense('Food', 15000),
+      expense('Travel', 60000),
+    ];
+    assert.deepEqual(totalsByCategory(expenses), [
+      { category: 'Rent', totalPaise: 100000 },
+      { category: 'Travel', totalPaise: 60000 },
+      { category: 'Food', totalPaise: 40000 },
+    ]);
+  });
+
+  test('names only the categories that were spent on', () => {
+    assert.deepEqual(totalsByCategory([]), []);
+    assert.deepEqual(totalsByCategory([expense('Other', 1)]), [{ category: 'Other', totalPaise: 1 }]);
+  });
+
+  test('puts equal totals in name order', () => {
+    const expenses = [expense('Utilities', 5000), expense('Groceries', 5000)];
+    assert.deepEqual(totalsByCategory(expenses).map((row) => row.category), [
+      'Groceries',
+      'Utilities',
+    ]);
+  });
+
+  test('the totals add back up to everything that was spent', () => {
+    const expenses = [
+      expense('Food', 333),
+      expense('Rent', 1),
+      expense('Food', 12345),
+      expense('Groceries', 99999),
+      expense('Travel', 7),
+    ];
+    const totalPaise = expenses.reduce((sum, e) => sum + e.amountPaise, 0);
+    const summed = totalsByCategory(expenses).reduce((sum, row) => sum + row.totalPaise, 0);
+    assert.equal(summed, totalPaise);
   });
 });
 

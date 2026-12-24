@@ -2,7 +2,7 @@ import Expense from '../models/Expense.js';
 import Group from '../models/Group.js';
 import Payment from '../models/Payment.js';
 import HttpError from '../utils/HttpError.js';
-import { calculateBalances, suggestSettlements } from '../utils/balances.js';
+import { calculateBalances, suggestSettlements, totalsByCategory } from '../utils/balances.js';
 
 export async function listGroups(req, res) {
   const groups = await Group.find().sort({ createdAt: -1 });
@@ -77,6 +77,7 @@ export async function getSummary(req, res) {
   res.json({
     totalPaise: expenses.reduce((total, expense) => total + expense.amountPaise, 0),
     balances,
+    categoryTotals: totalsByCategory(expenses),
     settlements: suggestSettlements(balances),
   });
 }

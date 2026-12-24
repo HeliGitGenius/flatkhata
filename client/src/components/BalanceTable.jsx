@@ -25,7 +25,7 @@ function Side({ title, people, className }) {
 
 // Laid out like a real khata: one side owes, the other gets back,
 // and the two totals must always match.
-export default function BalanceTable({ balances }) {
+export default function BalanceTable({ balances, settled }) {
   return (
     <div className="ledger">
       <Side
@@ -38,6 +38,7 @@ export default function BalanceTable({ balances }) {
         className="gets"
         people={balances.filter((balance) => balance.netPaise > 0)}
       />
+      {settled && <p className="sticker">All settled</p>}
     </div>
   );
 }

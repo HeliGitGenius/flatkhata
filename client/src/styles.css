@@ -35,6 +35,13 @@ ul {
   list-style: none;
 }
 
+h1,
+h2,
+h3 {
+  font-family: 'Yatra One', serif;
+  font-weight: 400;
+}
+
 h1 {
   font-size: 2rem;
   line-height: 1.2;
@@ -53,11 +60,23 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--string);
+  outline: 3px solid var(--cover);
   outline-offset: 2px;
 }
 
-/* Header */
+/* Paper grain over the whole window */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Header: a bar on phones, the spine of the book on wider screens */
 
 .cover {
   background: var(--cover);
@@ -67,9 +86,36 @@ a {
 
 .brand {
   color: #fff;
+  font-family: 'Yatra One', serif;
   font-size: 1.5rem;
-  font-weight: 700;
   text-decoration: none;
+}
+
+/* The normal red outline would not show on the red cover. */
+.brand:focus-visible {
+  outline-color: var(--string);
+}
+
+@media (min-width: 801px) {
+  body {
+    padding-left: 4.5rem;
+  }
+
+  .cover {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 4.5rem;
+    padding: 1.5rem 0;
+    border-right: 5px solid var(--string);
+    border-bottom: 0;
+  }
+
+  .brand {
+    display: block;
+    margin: 0 auto;
+    font-size: 2rem;
+    writing-mode: vertical-rl;
+  }
 }
 
 /* Layout */
@@ -118,42 +164,85 @@ aside > .link {
   width: auto;
 }
 
-/* Balances */
+.back-link {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
+/* Balances: an open ledger, with the fold between the two sides */
 
 .ledger {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--paper);
-  border-top: 3px solid var(--cover);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 1.25rem 0 2.5rem;
+  border: 0.5rem solid var(--cover);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 0.5rem 1.25rem rgb(35 32 31 / 0.2);
 }
 
 .side {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 1.75rem 0.75rem 2.5rem;
 }
 
-.side + .side {
-  border-left: 2px solid var(--cover);
+/* The double red margin line, as on the pages of the book. */
+.side::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 1.25rem;
+  width: 4px;
+  border: solid var(--cover);
+  border-width: 0 1px;
+  opacity: 0.45;
+}
+
+.owes {
+  background: linear-gradient(to left, var(--rule), transparent 1.5rem);
+}
+
+.gets {
+  background: linear-gradient(to right, var(--rule), transparent 1.5rem);
+}
+
+.side ul {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Empty ruled lines, so the shorter side reaches the bottom of the page too. */
+.side ul::after {
+  content: '';
+  flex: 1;
+  min-height: 2.75rem;
+  background: repeating-linear-gradient(transparent 0 calc(2.75rem - 1px), var(--rule) 0 2.75rem);
 }
 
 .side li,
 .side-total {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--rule);
+  gap: 0 1rem;
+  min-height: 2.75rem;
 }
 
 .side li {
+  border-bottom: 1px solid var(--rule);
   font-size: 1.125rem;
 }
 
+.side li span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .side-total {
-  margin-top: auto;
-  border-bottom: 0;
+  border-top: 1px solid var(--ink);
   font-weight: 700;
 }
 
@@ -165,6 +254,77 @@ aside > .link {
 .gets h3,
 .gets .money {
   color: var(--green);
+}
+
+/* Three yellow squares, each turned 30 degrees more, make a 12-pointed star. */
+.sticker,
+.sticker::before,
+.sticker::after {
+  width: 4.5rem;
+  height: 4.5rem;
+  background: var(--string);
+}
+
+.sticker {
+  position: absolute;
+  top: 1.75rem;
+  right: 2rem;
+  display: grid;
+  place-items: center;
+  isolation: isolate; /* keeps the other two squares behind the text only */
+  font: 400 1.15rem/1.1 'Yatra One', serif;
+  text-align: center;
+  transform: rotate(-10deg);
+}
+
+.sticker::before,
+.sticker::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  transform: rotate(30deg);
+}
+
+.sticker::after {
+  transform: rotate(60deg);
+}
+
+/* Spending by category: a ruled row each, with a bar for its share */
+
+.category-totals {
+  margin-top: 0.5rem;
+}
+
+.category-totals li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.category-name {
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+/* The track runs the whole row on every line, so the bars can be read
+   against each other as well as against the amounts. */
+.share {
+  grid-column: 1 / -1;
+  height: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--desk);
+}
+
+.share-fill {
+  display: block;
+  min-width: 2px; /* the smallest share still leaves a mark */
+  height: 100%;
+  /* Striped, so the bar is not telling its story through colour alone. */
+  background: repeating-linear-gradient(-45deg, var(--cover) 0 4px, var(--cover-dark) 4px 8px);
 }
 
 /* Lists */
@@ -189,6 +349,7 @@ aside > .link {
 }
 
 .money {
+  font-family: 'Mukta', sans-serif;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -206,14 +367,9 @@ aside > .link {
   color: var(--muted);
 }
 
-.tag {
-  margin-left: 0.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 .group-link {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
   color: inherit;
   text-decoration: none;
@@ -225,6 +381,78 @@ aside > .link {
 
 .group-link strong {
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* Pills for member names and expense categories */
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.pills li,
+.tag {
+  max-width: 100%;
+  padding: 0 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--desk);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+/* The PAID stamp takes the place of the button, so the row keeps its size. */
+
+.settle-action {
+  display: grid;
+  place-items: center;
+}
+
+.settle-action > * {
+  grid-area: 1 / 1;
+}
+
+.settle-action button:has(+ .stamp) {
+  visibility: hidden;
+}
+
+.stamp {
+  padding: 0 0.6rem;
+  border: 3px solid var(--cover);
+  border-radius: 4px;
+  color: var(--cover);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  /* Grows to the left, so the large first frame stays inside the screen. */
+  transform-origin: right;
+  transform: rotate(-8deg);
+  animation: stamp 0.2s ease-in;
+}
+
+@keyframes stamp {
+  from {
+    transform: rotate(-8deg) scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
 }
 
 /* Forms */
@@ -264,6 +492,11 @@ select {
   color: inherit;
   font: inherit;
   font-weight: 400;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 fieldset {
@@ -358,6 +591,13 @@ button.danger {
   background: #f9e9e9;
 }
 
+.saved-message {
+  margin-top: 0.75rem;
+  color: var(--green);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 800px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
@@ -369,13 +609,41 @@ button.danger {
     font-size: 1.6rem;
   }
 
-  .side {
-    padding: 0.75rem;
+  .ledger {
+    border-width: 0.4rem;
   }
 
+  .side {
+    padding: 1rem 0.9rem 0.5rem 1.6rem;
+  }
+
+  .side::before {
+    left: 0.75rem;
+  }
+
+  /* The name goes above the amount, because both do not fit on one line. */
   .side li {
     flex-direction: column;
-    gap: 0;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0.35rem 0;
+  }
+
+  .side-total {
+    flex-wrap: wrap;
+  }
+
+  .sticker {
+    top: 3.1rem;
+    right: 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .sticker,
+  .sticker::before,
+  .sticker::after {
+    width: 3.2rem;
+    height: 3.2rem;
   }
 
   .rows > li {

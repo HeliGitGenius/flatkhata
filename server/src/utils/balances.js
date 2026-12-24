@@ -52,6 +52,25 @@ export function calculateBalances(members, expenses, payments) {
 }
 
 /**
+ * Adds up what was spent in each category, largest first.
+ *
+ * Only categories that were actually used show up. Nothing needs to be left
+ * out: an expense is at least one paisa, so a category that reaches the map
+ * can never add up to nothing, and an unused one never reaches it.
+ */
+export function totalsByCategory(expenses) {
+  const totals = new Map();
+  for (const expense of expenses) {
+    totals.set(expense.category, (totals.get(expense.category) ?? 0) + expense.amountPaise);
+  }
+
+  return [...totals]
+    .map(([category, totalPaise]) => ({ category, totalPaise }))
+    // Equal totals go in name order, so the list never reshuffles on reload.
+    .sort((a, b) => b.totalPaise - a.totalPaise || a.category.localeCompare(b.category));
+}
+
+/**
  * Suggests who should pay whom so that everyone ends up at zero.
  *
  * Greedy approach: match the person who owes the most with the person who is
