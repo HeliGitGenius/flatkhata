@@ -24,8 +24,8 @@ export default function GroupPage() {
   // Kept here and not in ExpenseForm, which starts fresh after every edit.
   const [savedMessage, setSavedMessage] = useState('');
   const [saving, setSaving] = useState(false);
-  // Settlements that were just paid. The reload replaces the whole list,
-  // so a stamp disappears together with its row.
+  // Settlements that were just paid. Cleared whenever a successful reload
+  // brings in a fresh list, so stamps never outlive the rows they marked.
   const [paidRows, setPaidRows] = useState([]);
   // Changing this number makes the effect below fetch everything again.
   const [version, setVersion] = useState(0);
@@ -47,6 +47,7 @@ export default function GroupPage() {
       .then(([group, summary, expenses, payments]) => {
         if (outdated) return;
         setData({ group, summary, expenses, payments });
+        setPaidRows([]);
         setLoadedVersion(version);
       })
       .catch((err) => {
