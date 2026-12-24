@@ -1,0 +1,30 @@
+{
+  "name": "flatkhata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared expense ledger for flatmates, built with the MERN stack",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c red,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server && npm test -w client",
+    "lint": "eslint .",
+    "build": "npm run build -w client",
+    "start": "npm start -w server"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1"
+  }
+}

@@ -1,0 +1,388 @@
+/* Colours come from the red cloth-bound khata books sold in stationery shops. */
+:root {
+  --cover: #9b1c1f;
+  --cover-dark: #7a1417;
+  --string: #e8b62c;
+  --ink: #23201f;
+  --muted: #5f635f;
+  --rule: #c9d3cc;
+  --paper: #ffffff;
+  --desk: #eef2ef;
+  --green: #17663a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1rem/1.5 'Mukta', sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--cover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--string);
+  outline-offset: 2px;
+}
+
+/* Header */
+
+.cover {
+  background: var(--cover);
+  border-bottom: 5px solid var(--string);
+  padding: 0.75rem max(1rem, calc((100% - 68rem) / 2));
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Layout */
+
+.page {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.columns > div {
+  display: grid;
+  gap: 2.5rem;
+}
+
+aside {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+
+aside > * {
+  width: 100%;
+}
+
+aside > .link {
+  width: auto;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.title-row select {
+  width: auto;
+}
+
+/* Balances */
+
+.ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  border-top: 3px solid var(--cover);
+  margin: 1.25rem 0 2.5rem;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+}
+
+.side + .side {
+  border-left: 2px solid var(--cover);
+}
+
+.side li,
+.side-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.side li {
+  font-size: 1.125rem;
+}
+
+.side-total {
+  margin-top: auto;
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.owes h3,
+.owes .money {
+  color: var(--cover);
+}
+
+.gets h3,
+.gets .money {
+  color: var(--green);
+}
+
+/* Lists */
+
+.page h1 + .rows,
+.page h2 + .rows {
+  margin-top: 0.5rem;
+}
+
+.rows > li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.tag {
+  margin-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.group-link {
+  display: grid;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.group-link:hover strong {
+  text-decoration: underline;
+}
+
+.group-link strong {
+  font-size: 1.25rem;
+}
+
+/* Forms */
+
+.stack {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  background: var(--paper);
+  border-top: 3px solid var(--cover);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.pair > * {
+  min-width: 0;
+}
+
+label,
+legend {
+  font-weight: 600;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #87918a;
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+}
+
+.check input {
+  width: 1.1rem;
+  min-height: 1.1rem;
+  accent-color: var(--cover);
+}
+
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+button {
+  min-height: 2.6rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--cover);
+  border-radius: 3px;
+  background: var(--cover);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--cover-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--cover);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #f7e7e7;
+}
+
+button.link {
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+button.link:hover,
+button.danger {
+  color: var(--cover);
+}
+
+/* Stays in view, since the button that failed may be far down the page. */
+.page > .error {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.error {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--cover);
+  background: #f9e9e9;
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .side {
+    padding: 0.75rem;
+  }
+
+  .side li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .rows > li {
+    flex-wrap: wrap;
+  }
+
+  .rows .grow {
+    flex-basis: 60%;
+  }
+}
