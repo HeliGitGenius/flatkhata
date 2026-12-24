@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import PageTurn from './components/PageTurn.jsx';
 import PaperGrain from './components/PaperGrain.jsx';
 import GroupPage from './pages/GroupPage.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -25,6 +26,7 @@ export default function App() {
           />
         </Routes>
       </main>
+      <PageTurn />
       <PaperGrain />
     </>
   );
