@@ -16,19 +16,19 @@ A shared expense ledger for flatmates. Add what each person paid, and FlatKhata 
 - Filter expenses by category
 - Works on phones
 
-| Home | Phone |
-| --- | --- |
+| Home                                    | Phone                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------- |
 | ![Home page](docs/screenshots/home.png) | <img src="docs/screenshots/mobile.png" alt="Group page on a phone" width="240"> |
 
 ## Technologies
 
-| Part | Used |
-| --- | --- |
-| Database | MongoDB with Mongoose |
-| Backend | Node.js, Express 5 |
-| Frontend | React 19, React Router, Vite, plain CSS |
-| Testing | Node's built-in test runner, Supertest, mongodb-memory-server |
-| Tooling | ESLint, GitHub Actions |
+| Part     | Used                                                          |
+| -------- | ------------------------------------------------------------- |
+| Database | MongoDB with Mongoose                                         |
+| Backend  | Node.js, Express 5                                            |
+| Frontend | React 19, React Router, Vite, plain CSS                       |
+| Testing  | Node's built-in test runner, Supertest, mongodb-memory-server |
+| Tooling  | ESLint, GitHub Actions                                        |
 
 ## Architecture
 
@@ -56,22 +56,22 @@ server/tests/   unit tests for the maths, API tests against a real MongoDB
 - **Money is stored in paise as whole numbers.** `0.1 + 0.2` is not exactly `0.3` in JavaScript, so storing rupees as decimals would slowly make balances wrong.
 - **Splits never lose a paisa.** ₹100 between three people is 33.34 + 33.33 + 33.33.
 - **Balances are calculated, not stored.** They are worked out from expenses and payments on each request, so they cannot go out of step after an edit or delete.
-- **Settling up is greedy.** The person who owes most pays the person who is owed most, and this repeats until everyone is at zero. For *n* people it needs at most *n − 1* payments. It does not always find the smallest possible number, because that problem is NP-hard.
+- **Settling up is greedy.** The person who owes most pays the person who is owed most, and this repeats until everyone is at zero. For _n_ people it needs at most _n − 1_ payments. It does not always find the smallest possible number, because that problem is NP-hard.
 - **Members are embedded in the group, expenses are a separate collection.** Members are few and always read with the group. Expenses keep growing and are filtered and edited one at a time.
 
 ### API
 
-| Method | URL | What it does |
-| --- | --- | --- |
-| GET, POST | `/api/groups` | List or create groups |
-| GET, DELETE | `/api/groups/:groupId` | Read or delete a group |
-| GET | `/api/groups/:groupId/summary` | Total, balances and suggested payments |
-| POST | `/api/groups/:groupId/members` | Add a member |
-| DELETE | `/api/groups/:groupId/members/:memberId` | Remove a member who has no expenses or payments |
-| GET, POST | `/api/groups/:groupId/expenses` | List (optional `?category=Food`) or add expenses |
-| PUT, DELETE | `/api/groups/:groupId/expenses/:expenseId` | Edit or delete an expense |
-| GET, POST | `/api/groups/:groupId/payments` | List or record payments |
-| DELETE | `/api/groups/:groupId/payments/:paymentId` | Undo a payment |
+| Method      | URL                                        | What it does                                     |
+| ----------- | ------------------------------------------ | ------------------------------------------------ |
+| GET, POST   | `/api/groups`                              | List or create groups                            |
+| GET, DELETE | `/api/groups/:groupId`                     | Read or delete a group                           |
+| GET         | `/api/groups/:groupId/summary`             | Total, balances and suggested payments           |
+| POST        | `/api/groups/:groupId/members`             | Add a member                                     |
+| DELETE      | `/api/groups/:groupId/members/:memberId`   | Remove a member who has no expenses or payments  |
+| GET, POST   | `/api/groups/:groupId/expenses`            | List (optional `?category=Food`) or add expenses |
+| PUT, DELETE | `/api/groups/:groupId/expenses/:expenseId` | Edit or delete an expense                        |
+| GET, POST   | `/api/groups/:groupId/payments`            | List or record payments                          |
+| DELETE      | `/api/groups/:groupId/payments/:paymentId` | Undo a payment                                   |
 
 Errors always look like `{ "message": "..." }` with status 400 (invalid input), 404 (not found), 409 (member still in use) or 500.
 
@@ -111,14 +111,14 @@ The main workflows were also run in Chrome: create a group, add and edit an expe
 
 ### Bugs found while testing
 
-| Bug | Fix |
-| --- | --- |
-| On a phone, Edit looked like it did nothing because the form was further down the page | The form takes focus when editing, which scrolls to it |
-| A broken link showed "Invalid _id" | It now says "This link is not valid" |
-| Error messages could appear off screen at the top of a long page | The message now sticks to the top of the window |
-| "Mark as paid" buttons became active again before the updated list arrived | They stay disabled until the new list is on screen or loading it fails |
-| There was no visible way back from a group to all groups | An "All groups" link now sits above the group name |
-| Adding an expense gave no confirmation | A short message such as "Added vegetables, ₹640.00" now appears below the form |
+| Bug                                                                                    | Fix                                                                            |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| On a phone, Edit looked like it did nothing because the form was further down the page | The form takes focus when editing, which scrolls to it                         |
+| A broken link showed "Invalid \_id"                                                    | It now says "This link is not valid"                                           |
+| Error messages could appear off screen at the top of a long page                       | The message now sticks to the top of the window                                |
+| "Mark as paid" buttons became active again before the updated list arrived             | They stay disabled until the new list is on screen or loading it fails         |
+| There was no visible way back from a group to all groups                               | An "All groups" link now sits above the group name                             |
+| Adding an expense gave no confirmation                                                 | A short message such as "Added vegetables, ₹640.00" now appears below the form |
 
 ## Known limitations
 
@@ -131,15 +131,14 @@ The main workflows were also run in Chrome: create a group, add and edit an expe
 
 ## AI development experience
 
-The first version of this project was built with the help of Claude, an AI assistant. I then used [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code to understand, extend and review it.
+The first version of this project was built with the inspiration of seasons website on awwwards.com. I then used [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code to understand, extend and review it.
 
 Claude Code was used for the khata design.
 
 <!-- TODO: do each task with Code0, then replace the table text with what really happened. Delete this comment. -->
 
-| Task with Code0 | How it helped | What I checked myself | Outcome |
-| --- | --- | --- | --- |
-| 1. | | | |
-| 2. | | | |
-| 3. | | | |
-| 4. | | | |
+| Task with Code0                       | How it helped                                                                                                    | What I checked myself                                                                                                                      | Outcome                                                           |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| **1. Understanding the payment flow** | Traced "Mark as paid" through the React, Express and MongoDB code, and noticed that `paidRows` was never cleared | Searched `GroupPage.jsx` and confirmed `setPaidRows` was only ever used to add rows                                                        | The list is now cleared after each successful reload              |
+| **2. Stopping a double payment**      | Warned that after a failed reload, a paid row could be clicked again                                             | Read `SettleUp.jsx` and confirmed the button was only disabled by `busy`                                                                   | A paid row's button now stays disabled                            |
+| **3. Spending by category**           | Built the feature across the API, React and tests                                                                | Removed percentages from its plan because the rounded values added up to 101%. Changed `+` to `-` in the code to check that the tests fail | Shows the total for each category, even when the list is filtered |
