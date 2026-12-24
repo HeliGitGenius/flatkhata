@@ -131,16 +131,25 @@ The main workflows were also run in Chrome: create a group, add and edit an expe
 - Deleting a group removes expenses, payments and the group in three steps without a transaction.
 - If a member is removed at the same moment as an expense is added for them, the expense could be left pointing to a missing member.
 - All expenses of a group are loaded at once. A very large group would need paging.
+- After marking a payment as paid, keyboard focus is lost because the button disappears.
 
 ## AI development experience
 
-The first version of this project was built with the inspiration of seasons website on awwwards.com. I then used [Code0](https://marketplace.visualstudio.com/items?itemName=frigga.code0) in VS Code to understand, extend and review it.
+I used AI tools throughout this project and treated their output like a teammate's pull request: read it, test it, then accept or reject it.
+
+- **Claude and Claude Code** helped me build the first version and the khata design.
+- **Code0** helped me understand, debug, extend, test and review the project. The tasks are listed below.
+
+What I did myself: chose what to build and what to leave out, tested the app by hand, and checked the AI's claims against the code. For example, I noticed that the "Mark as paid" buttons became active too early, broke the code on purpose to prove the tests catch mistakes, and turned down 3 of the 5 review findings.
+
+The look was inspired by Seasoned by Koto Studio, found on Awwwards.
 
 Awwards was used for the khata design.
 
-| Task with Code0                       | How it helped                                                                                                    | What I checked myself                                                                                                                      | Outcome                                                           |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| **1. Understanding the payment flow** | Traced "Mark as paid" through the React, Express and MongoDB code, and noticed that `paidRows` was never cleared | Searched `GroupPage.jsx` and confirmed `setPaidRows` was only ever used to add rows                                                        | The list is now cleared after each successful reload              |
-| **2. Stopping a double payment**      | Warned that after a failed reload, a paid row could be clicked again                                             | Read `SettleUp.jsx` and confirmed the button was only disabled by `busy`                                                                   | A paid row's button now stays disabled                            |
-| **3. Spending by category**           | Built the feature across the API, React and tests                                                                | Removed percentages from its plan because the rounded values added up to 101%. Changed `+` to `-` in the code to check that the tests fail | Shows the total for each category, even when the list is filtered |
-| **4. Filling test gaps**              | Test Writer added 6 tests for payments with outsiders, invalid edits and removing members                        | Removed the member check from `paymentController.js` and saw the new test fail, then put it back                                           | 56 tests, all passing                                             |
+| Task with Code0                       | How it helped                                                                                                    | What I checked myself                                                                                                                      | Outcome                                                            |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| **1. Understanding the payment flow** | Traced "Mark as paid" through the React, Express and MongoDB code, and noticed that `paidRows` was never cleared | Searched `GroupPage.jsx` and confirmed `setPaidRows` was only ever used to add rows                                                        | The list is now cleared after each successful reload               |
+| **2. Stopping a double payment**      | Warned that after a failed reload, a paid row could be clicked again                                             | Read `SettleUp.jsx` and confirmed the button was only disabled by `busy`                                                                   | A paid row's button now stays disabled                             |
+| **3. Spending by category**           | Built the feature across the API, React and tests                                                                | Removed percentages from its plan because the rounded values added up to 101%. Changed `+` to `-` in the code to check that the tests fail | Shows the total for each category, even when the list is filtered  |
+| **4. Filling test gaps**              | Test Writer added 6 tests for payments with outsiders, invalid edits and removing members                        | Removed the member check from `paymentController.js` and saw the new test fail, then put it back                                           | 56 tests, all passing                                              |
+| **5. Reviewing before the merge**     | PR Reviewer checked the whole branch and listed 5 findings                                                       | Tested both fixes in the app. Turned down 3 findings, for example the filter one, because the old rows still have valid ids                | Old errors now clear, and payments are announced to screen readers |

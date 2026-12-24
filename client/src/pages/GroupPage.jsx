@@ -49,6 +49,8 @@ export default function GroupPage() {
         if (outdated) return;
         setData({ group, summary, expenses, payments });
         setPaidRows([]);
+        // This load worked, so an error from an earlier one is out of date.
+        setError('');
         setLoadedVersion(version);
       })
       .catch((err) => {
@@ -85,6 +87,10 @@ export default function GroupPage() {
     run(async () => {
       await api.createPayment(groupId, { ...settlement, date: today() });
       setPaidRows((rows) => [...rows, settlement]);
+      // Set after run() has cleared it, so the stamp is not the only confirmation.
+      setSavedMessage(
+        `${nameOf(settlement.from)} paid ${nameOf(settlement.to)} ${formatMoney(settlement.amountPaise)}`
+      );
       // Gives the stamp time to be seen before the list updates.
       await new Promise((resolve) => setTimeout(resolve, STAMP_TIME));
     });
