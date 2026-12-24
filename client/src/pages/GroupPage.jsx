@@ -11,6 +11,8 @@ import SettleUp from '../components/SettleUp.jsx';
 import { CATEGORIES } from '../utils/categories.js';
 import { formatMoney, today } from '../utils/format.js';
 
+const STAMP_TIME = 700;
+
 export default function GroupPage() {
   const { groupId } = useParams();
   const navigate = useNavigate();
@@ -21,9 +23,15 @@ export default function GroupPage() {
   const [error, setError] = useState('');
   // Kept here and not in ExpenseForm, which starts fresh after every edit.
   const [savedMessage, setSavedMessage] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
+  // Settlements that were just paid. The reload replaces the whole list,
+  // so a stamp disappears together with its row.
+  const [paidRows, setPaidRows] = useState([]);
   // Changing this number makes the effect below fetch everything again.
   const [version, setVersion] = useState(0);
+  const [loadedVersion, setLoadedVersion] = useState(0);
+  // Buttons stay disabled until the new list is on screen, or loading it failed.
+  const busy = saving || loadedVersion !== version;
 
   useEffect(() => {
     // If the filter changes while a request is still running, its late
@@ -37,10 +45,14 @@ export default function GroupPage() {
       api.listPayments(groupId),
     ])
       .then(([group, summary, expenses, payments]) => {
-        if (!outdated) setData({ group, summary, expenses, payments });
+        if (outdated) return;
+        setData({ group, summary, expenses, payments });
+        setLoadedVersion(version);
       })
       .catch((err) => {
-        if (!outdated) setError(err.message);
+        if (outdated) return;
+        setError(err.message);
+        setLoadedVersion(version);
       });
 
     return () => {
@@ -54,7 +66,7 @@ export default function GroupPage() {
   async function run(change) {
     setError('');
     setSavedMessage('');
-    setBusy(true);
+    setSaving(true);
     try {
       await change();
       reload();
@@ -63,8 +75,17 @@ export default function GroupPage() {
       setError(err.message);
       return false;
     } finally {
-      setBusy(false);
+      setSaving(false);
     }
+  }
+
+  function settle(settlement) {
+    run(async () => {
+      await api.createPayment(groupId, { ...settlement, date: today() });
+      setPaidRows((rows) => [...rows, settlement]);
+      // Gives the stamp time to be seen before the list updates.
+      await new Promise((resolve) => setTimeout(resolve, STAMP_TIME));
+    });
   }
 
   // Not wrapped in run() because the form shows its own errors.
@@ -113,6 +134,8 @@ export default function GroupPage() {
   }
 
   const { group, summary, expenses, payments } = data;
+  // The total covers all expenses, also when the list below is filtered.
+  const settled = summary.totalPaise > 0 && summary.settlements.length === 0;
   const nameOf = (memberId) => group.members.find((member) => member._id === memberId)?.name;
 
   return (
@@ -128,7 +151,7 @@ export default function GroupPage() {
       </div>
       <ErrorMessage message={error} />
 
-      <BalanceTable balances={summary.balances} />
+      <BalanceTable balances={summary.balances} settled={settled} />
 
       <div className="columns">
         <div>
@@ -138,9 +161,8 @@ export default function GroupPage() {
               settlements={summary.settlements}
               nameOf={nameOf}
               busy={busy}
-              onSettle={(settlement) =>
-                run(() => api.createPayment(groupId, { ...settlement, date: today() }))
-              }
+              paidRows={paidRows}
+              onSettle={settle}
             />
           </section>
 
