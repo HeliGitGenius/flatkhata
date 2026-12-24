@@ -19,6 +19,8 @@ export default function GroupPage() {
   const [category, setCategory] = useState('');
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState('');
+  // Kept here and not in ExpenseForm, which starts fresh after every edit.
+  const [savedMessage, setSavedMessage] = useState('');
   const [busy, setBusy] = useState(false);
   // Changing this number makes the effect below fetch everything again.
   const [version, setVersion] = useState(0);
@@ -51,6 +53,7 @@ export default function GroupPage() {
   // Runs a change, then reloads so the balances match what is in the database.
   async function run(change) {
     setError('');
+    setSavedMessage('');
     setBusy(true);
     try {
       await change();
@@ -72,7 +75,14 @@ export default function GroupPage() {
     } else {
       await api.createExpense(groupId, values);
     }
+    const action = editing ? 'Saved' : 'Added';
+    setSavedMessage(`${action} ${values.description.trim()}, ${formatMoney(values.amountPaise)}`);
     reload();
+  }
+
+  function startEditing(expense) {
+    setSavedMessage('');
+    setEditing(expense);
   }
 
   function deleteExpense(expense) {
@@ -107,6 +117,9 @@ export default function GroupPage() {
 
   return (
     <>
+      <Link to="/" className="back-link">
+        All groups
+      </Link>
       <div className="title-row">
         <h1>{group.name}</h1>
         <p>
@@ -154,7 +167,7 @@ export default function GroupPage() {
                 expenses={expenses}
                 memberCount={group.members.length}
                 nameOf={nameOf}
-                onEdit={setEditing}
+                onEdit={startEditing}
                 onDelete={deleteExpense}
               />
             )}
@@ -173,14 +186,21 @@ export default function GroupPage() {
         </div>
 
         <aside>
-          {/* The key gives the form fresh state when the expense or the members change. */}
-          <ExpenseForm
-            key={editing?._id ?? `new-${group.members.length}`}
-            members={group.members}
-            expense={editing}
-            onSave={saveExpense}
-            onCancel={() => setEditing(null)}
-          />
+          {/* A change in any field of the form also reaches this div. */}
+          <div onChange={() => setSavedMessage('')}>
+            {/* The key gives the form fresh state when the expense or the members change. */}
+            <ExpenseForm
+              key={editing?._id ?? `new-${group.members.length}`}
+              members={group.members}
+              expense={editing}
+              onSave={saveExpense}
+              onCancel={() => setEditing(null)}
+            />
+            {/* Always on the page, because screen readers only announce changes inside it. */}
+            <p role="status" className="saved-message">
+              {savedMessage}
+            </p>
+          </div>
           <section>
             <h2>Members</h2>
             <MemberList

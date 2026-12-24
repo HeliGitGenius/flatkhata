@@ -35,6 +35,13 @@ ul {
   list-style: none;
 }
 
+h1,
+h2,
+h3 {
+  font-family: 'Yatra One', serif;
+  font-weight: 400;
+}
+
 h1 {
   font-size: 2rem;
   line-height: 1.2;
@@ -53,11 +60,23 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--string);
+  outline: 3px solid var(--cover);
   outline-offset: 2px;
 }
 
-/* Header */
+/* Paper grain over the whole window */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Header: a bar on phones, the spine of the book on wider screens */
 
 .cover {
   background: var(--cover);
@@ -67,9 +86,36 @@ a {
 
 .brand {
   color: #fff;
+  font-family: 'Yatra One', serif;
   font-size: 1.5rem;
-  font-weight: 700;
   text-decoration: none;
+}
+
+/* The normal red outline would not show on the red cover. */
+.brand:focus-visible {
+  outline-color: var(--string);
+}
+
+@media (min-width: 801px) {
+  body {
+    padding-left: 4.5rem;
+  }
+
+  .cover {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 4.5rem;
+    padding: 1.5rem 0;
+    border-right: 5px solid var(--string);
+    border-bottom: 0;
+  }
+
+  .brand {
+    display: block;
+    margin: 0 auto;
+    font-size: 2rem;
+    writing-mode: vertical-rl;
+  }
 }
 
 /* Layout */
@@ -116,6 +162,11 @@ aside > .link {
 
 .title-row select {
   width: auto;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 0.5rem 0;
 }
 
 /* Balances */
@@ -189,6 +240,7 @@ aside > .link {
 }
 
 .money {
+  font-family: 'Mukta', sans-serif;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -214,6 +266,7 @@ aside > .link {
 
 .group-link {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
   color: inherit;
   text-decoration: none;
@@ -225,6 +278,28 @@ aside > .link {
 
 .group-link strong {
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* Member names */
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.pills li {
+  max-width: 100%;
+  padding: 0 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--desk);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Forms */
@@ -264,6 +339,11 @@ select {
   color: inherit;
   font: inherit;
   font-weight: 400;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 fieldset {
@@ -356,6 +436,13 @@ button.danger {
   padding: 0.6rem 0.8rem;
   border-left: 4px solid var(--cover);
   background: #f9e9e9;
+}
+
+.saved-message {
+  margin-top: 0.75rem;
+  color: var(--green);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 800px) {
