@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/api.js';
 import BalanceTable from '../components/BalanceTable.jsx';
+import CategoryTotals from '../components/CategoryTotals.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import ExpenseForm from '../components/ExpenseForm.jsx';
 import ExpenseList from '../components/ExpenseList.jsx';
@@ -166,6 +167,8 @@ export default function GroupPage() {
               onSettle={settle}
             />
           </section>
+
+          <CategoryTotals totals={summary.categoryTotals} groupTotalPaise={summary.totalPaise} />
 
           <section>
             <div className="title-row">

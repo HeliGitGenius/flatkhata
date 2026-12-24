@@ -161,6 +161,29 @@ describe('expenses', () => {
   });
 });
 
+describe('the summary', () => {
+  test('reports what each category was spent on, largest first', async () => {
+    await addExpense({ category: 'Food', amountPaise: 20000, description: 'Pizza' });
+    await addExpense({ category: 'Rent', amountPaise: 150000, description: 'June rent' });
+    await addExpense({ category: 'Food', amountPaise: 5001, description: 'Chai' });
+
+    const res = await request(app).get(url('/summary')).expect(200);
+    assert.deepEqual(res.body.categoryTotals, [
+      { category: 'Rent', totalPaise: 150000 },
+      { category: 'Food', totalPaise: 25001 },
+    ]);
+
+    const summed = res.body.categoryTotals.reduce((sum, row) => sum + row.totalPaise, 0);
+    assert.equal(summed, res.body.totalPaise);
+  });
+
+  test('has no categories before anything is spent', async () => {
+    const res = await request(app).get(url('/summary')).expect(200);
+    assert.deepEqual(res.body.categoryTotals, []);
+    assert.equal(res.body.totalPaise, 0);
+  });
+});
+
 describe('settling up', () => {
   test('paying the suggested amounts brings everyone to zero', async () => {
     await addExpense({ amountPaise: 10000 });

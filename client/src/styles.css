@@ -289,6 +289,44 @@ aside > .link {
   transform: rotate(60deg);
 }
 
+/* Spending by category: a ruled row each, with a bar for its share */
+
+.category-totals {
+  margin-top: 0.5rem;
+}
+
+.category-totals li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.category-name {
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+/* The track runs the whole row on every line, so the bars can be read
+   against each other as well as against the amounts. */
+.share {
+  grid-column: 1 / -1;
+  height: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--desk);
+}
+
+.share-fill {
+  display: block;
+  min-width: 2px; /* the smallest share still leaves a mark */
+  height: 100%;
+  /* Striped, so the bar is not telling its story through colour alone. */
+  background: repeating-linear-gradient(-45deg, var(--cover) 0 4px, var(--cover-dark) 4px 8px);
+}
+
 /* Lists */
 
 .page h1 + .rows,
