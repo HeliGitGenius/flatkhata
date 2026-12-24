@@ -66,17 +66,17 @@ server/tests/   unit tests for the maths, API tests against a real MongoDB
 
 ### API
 
-| Method      | URL                                        | What it does                                             |
-| ----------- | ------------------------------------------ | -------------------------------------------------------- |
-| GET, POST   | `/api/groups`                              | List or create groups                                    |
-| GET, DELETE | `/api/groups/:groupId`                     | Read or delete a group                                   |
-| GET         | `/api/groups/:groupId/summary`             | Total, balances, category totals and suggested payments. |
-| POST        | `/api/groups/:groupId/members`             | Add a member                                             |
-| DELETE      | `/api/groups/:groupId/members/:memberId`   | Remove a member who has no expenses or payments          |
-| GET, POST   | `/api/groups/:groupId/expenses`            | List (optional `?category=Food`) or add expenses         |
-| PUT, DELETE | `/api/groups/:groupId/expenses/:expenseId` | Edit or delete an expense                                |
-| GET, POST   | `/api/groups/:groupId/payments`            | List or record payments                                  |
-| DELETE      | `/api/groups/:groupId/payments/:paymentId` | Undo a payment                                           |
+| Method      | URL                                        | What it does                                            |
+| ----------- | ------------------------------------------ | ------------------------------------------------------- |
+| GET, POST   | `/api/groups`                              | List or create groups                                   |
+| GET, DELETE | `/api/groups/:groupId`                     | Read or delete a group                                  |
+| GET         | `/api/groups/:groupId/summary`             | Total, balances, category totals and suggested payments |
+| POST        | `/api/groups/:groupId/members`             | Add a member                                            |
+| DELETE      | `/api/groups/:groupId/members/:memberId`   | Remove a member who has no expenses or payments         |
+| GET, POST   | `/api/groups/:groupId/expenses`            | List (optional `?category=Food`) or add expenses        |
+| PUT, DELETE | `/api/groups/:groupId/expenses/:expenseId` | Edit or delete an expense                               |
+| GET, POST   | `/api/groups/:groupId/payments`            | List or record payments                                 |
+| DELETE      | `/api/groups/:groupId/payments/:paymentId` | Undo a payment                                          |
 
 Errors always look like `{ "message": "..." }` with status 400 (invalid input), 404 (not found), 409 (member still in use) or 500.
 
