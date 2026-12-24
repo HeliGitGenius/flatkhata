@@ -94,6 +94,18 @@ describe('members', () => {
     await request(app).delete(url(`/members/${riya}`)).expect(409);
     await request(app).delete(url(`/members/${zoya}`)).expect(200);
   });
+
+  test('cannot be removed while a payment uses them', async () => {
+    await request(app)
+      .post(url('/payments'))
+      .send({ from: riya, to: asha, amountPaise: 30000, date: '2026-01-20' })
+      .expect(201);
+
+    // Both ends of the payment are held, the member outside it is not.
+    await request(app).delete(url(`/members/${riya}`)).expect(409);
+    await request(app).delete(url(`/members/${asha}`)).expect(409);
+    await request(app).delete(url(`/members/${zoya}`)).expect(200);
+  });
 });
 
 describe('expenses', () => {
@@ -139,6 +151,38 @@ describe('expenses', () => {
 
     await request(app).delete(url(`/expenses/${body._id}`)).expect(204);
     await request(app).delete(url(`/expenses/${body._id}`)).expect(404);
+  });
+
+  const badEdits = [
+    ['zero amount', { amountPaise: 0 }, /more than zero/],
+    ['a blank description', { description: '   ' }, /Description is required/],
+    ['a text amount', { amountPaise: 'lots' }, /Invalid value/],
+  ];
+  for (const [label, changes, message] of badEdits) {
+    test(`keep what was saved when an edit has ${label}`, async () => {
+      const { body } = await addExpense();
+      const res = await request(app)
+        .put(url(`/expenses/${body._id}`))
+        .send(expenseBody(changes))
+        .expect(400);
+      assert.match(res.body.message, message);
+
+      const saved = await Expense.findById(body._id);
+      assert.equal(saved.amountPaise, 90000);
+      assert.equal(saved.description, 'Gas cylinder');
+    });
+  }
+
+  test('cannot be edited to have an outsider as the payer', async () => {
+    const { body } = await addExpense();
+    const res = await request(app)
+      .put(url(`/expenses/${body._id}`))
+      .send(expenseBody({ paidBy: new mongoose.Types.ObjectId() }))
+      .expect(400);
+    assert.match(res.body.message, /member of the group/);
+
+    const saved = await Expense.findById(body._id);
+    assert.equal(String(saved.paidBy), asha);
   });
 
   test('cannot be moved to another group through the request body', async () => {
@@ -211,6 +255,24 @@ describe('settling up', () => {
       .send({ from: asha, to: asha, amountPaise: 100, date: '2026-01-20' })
       .expect(400);
     assert.match(res.body.message, /pay themselves/);
+  });
+
+  test('a payment needs both people to be in the group', async () => {
+    const outsider = new mongoose.Types.ObjectId();
+    const sides = [
+      { from: outsider, to: asha },
+      { from: asha, to: outsider },
+    ];
+
+    for (const side of sides) {
+      const res = await request(app)
+        .post(url('/payments'))
+        .send({ ...side, amountPaise: 30000, date: '2026-01-20' })
+        .expect(400);
+      assert.match(res.body.message, /members of the group/);
+    }
+
+    assert.equal(await Payment.countDocuments(), 0);
   });
 
   test('deleting a payment brings the debt back', async () => {
